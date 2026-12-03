@@ -243,10 +243,57 @@ a{color:inherit;text-decoration:none}
 .avatar{position:relative;z-index:1;width:104px;height:104px;margin-top:-56px;border-radius:50%;
   border:4px solid var(--bg);box-shadow:0 0 0 1px var(--ln2),0 8px 28px rgba(0,0,0,.5)}
 @media(max-width:420px){.cover{aspect-ratio:2/1}.avatar{width:84px;height:84px;margin-top:-44px}.hero{column-gap:14px}}
+
+/* ===== LIQUID GLASS ===== */
+:root{--g1:rgba(255,255,255,.085);--g2:rgba(255,255,255,.02);--gb:rgba(255,255,255,.13);--gi:rgba(255,255,255,.22);
+  --h1:rgba(255,255,255,.14);--h2:rgba(255,255,255,.04);--gp:rgba(10,14,12,.7)}
+:root[data-theme="light"]{--g1:rgba(255,255,255,.92);--g2:rgba(255,255,255,.55);--gb:rgba(0,0,0,.08);--gi:rgba(255,255,255,1);
+  --h1:rgba(255,255,255,1);--h2:rgba(255,255,255,.75);--gp:rgba(255,255,255,.74)}
+
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform;animation:orb 28s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:30vh;background:rgba(46,230,100,.22)}
+.orbs i:nth-child(2){width:38vmax;height:38vmax;right:-12vmax;top:-8vmax;background:rgba(0,255,170,.14);animation-delay:-9s}
+.orbs i:nth-child(3){width:34vmax;height:34vmax;left:30vw;bottom:-16vmax;background:rgba(120,255,60,.14);animation-delay:-18s}
+@keyframes orb{to{transform:translate(6vw,-5vh) scale(1.15)}}
+:root[data-theme="light"] .orbs{opacity:.5}
+
+.clock,.ib,.lang,.q,.rc,.chip,.hit,.search input,.shr button,.acts button,.m.bot,.ci textarea,.x{
+  background:linear-gradient(135deg,var(--g1),var(--g2) 45%,var(--g1));
+  border-color:var(--gb);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--gi),inset 0 -1px 0 rgba(255,255,255,.04),0 6px 20px rgba(0,0,0,.22)}
+.np,.sheet,.chat,.toast{
+  background:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g1)),var(--gp);
+  border-color:var(--gb);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--gi),0 30px 70px rgba(0,0,0,.5)}
+.sheet{position:relative}
+
+.hit:hover,.ib:hover,.q:hover,.chip:hover{background:linear-gradient(135deg,var(--h1),var(--h2) 45%,var(--h1))}
+.item.feat .hit{background:linear-gradient(120deg,rgba(46,230,100,.2),rgba(46,230,100,.04) 60%),linear-gradient(135deg,var(--g1),var(--g2))}
+.item.feat .hit:hover{background:linear-gradient(120deg,rgba(46,230,100,.28),rgba(46,230,100,.08) 60%),linear-gradient(135deg,var(--h1),var(--h2))}
+
+/* ánh sáng lướt theo con trỏ + viền sáng phía trên */
+.hit,.q,.chip{position:relative;overflow:hidden}
+.hit>*{position:relative}
+.hit::before,.q::before,.chip::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(170px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 60%)}
+.hit:hover::before,.q:hover::before,.chip:hover::before{opacity:1}
+.hit::after,.sheet::after,.np::after,.chat::after{content:'';position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}
+:root[data-theme="light"] .hit::before{background:radial-gradient(170px circle at var(--mx,50%) var(--my,0%),rgba(46,230,100,.16),transparent 60%)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .np,.sheet,.chat,.toast{background:var(--sf)}
+  .hit,.ib,.q,.chip,.clock,.lang,.rc{background:var(--sf)}
+}
+@media(prefers-reduced-motion:reduce){.orbs i{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main class="wrap">
@@ -791,6 +838,15 @@ document.addEventListener('keydown', e => {
 const p2 = n => String(n).padStart(2, '0');
 function tick(){ const d = new Date(); $('clock').textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; }
 setInterval(tick, 1000); tick();
+
+/* ===== SHEEN THEO CON TRỎ ===== */
+document.addEventListener('pointermove', e => {
+  const el = e.target.closest && e.target.closest('.hit,.q,.chip');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive:true });
 
 /* ===== BOOT ===== */
 setTheme(theme);
