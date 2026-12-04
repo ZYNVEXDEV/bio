@@ -289,6 +289,30 @@ a{color:inherit;text-decoration:none}
   .hit,.ib,.q,.chip,.clock,.lang,.rc{background:var(--sf)}
 }
 @media(prefers-reduced-motion:reduce){.orbs i{animation:none!important}}
+
+/* ===== PERF: giảm lag ===== */
+/* 1) bỏ làm mờ nền ở các phần tử nhỏ, chỉ giữ ở các bảng lớn khi mở */
+.clock,.ib,.lang,.q,.rc,.chip,.hit,.search input,.shr button,.acts button,.m.bot,.ci textarea,.x{
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 var(--gi)}
+.np,.sheet,.chat{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.toast{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--gp)}
+/* 2) đốm sáng: bỏ filter blur, dùng gradient mềm sẵn (chỉ còn transform) */
+.orbs i{filter:none}
+.orbs i:nth-child(1){background:radial-gradient(circle,rgba(46,230,100,.28),transparent 68%)}
+.orbs i:nth-child(2){background:radial-gradient(circle,rgba(0,255,170,.18),transparent 68%)}
+.orbs i:nth-child(3){background:radial-gradient(circle,rgba(120,255,60,.18),transparent 68%)}
+/* 3) chỉ chuyển những thuộc tính cần thiết */
+.hit{transition:border-color .2s,transform .2s}
+.chip{transition:color .2s,border-color .2s}
+/* 4) mobile / cảm ứng / máy yếu: tắt chuyển động nền và ánh sáng theo chuột */
+@media(max-width:640px),(hover:none){
+  .orbs i{animation:none}
+  .hit::before,.q::before,.chip::before{display:none}
+}
+.lite .orbs{display:none}
+.lite .np,.lite .sheet,.lite .chat{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--sf)}
+.lite .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
+.lite .stag .item,.lite .stag .gl{animation:none}
 </style>
 </head>
 <body>
@@ -840,13 +864,23 @@ function tick(){ const d = new Date(); $('clock').textContent = `${p2(d.getHours
 setInterval(tick, 1000); tick();
 
 /* ===== SHEEN THEO CON TRỎ ===== */
+let sheenRaf = 0, sheenEv = null;
 document.addEventListener('pointermove', e => {
-  const el = e.target.closest && e.target.closest('.hit,.q,.chip');
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  if (e.pointerType === 'touch') return;
+  sheenEv = e;
+  if (sheenRaf) return;
+  sheenRaf = requestAnimationFrame(() => {
+    sheenRaf = 0;
+    const ev = sheenEv;
+    const el = ev.target.closest && ev.target.closest('.hit,.q,.chip');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+  });
 }, { passive:true });
+/* máy yếu (<=4 nhân hoặc <=4GB RAM): bật chế độ nhẹ */
+if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4) document.documentElement.classList.add('lite');
 
 /* ===== BOOT ===== */
 setTheme(theme);
