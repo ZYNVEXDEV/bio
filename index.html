@@ -172,10 +172,44 @@ svg{width:17px;height:17px;flex:none}
 .ci button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--ac);color:var(--on);transition:.3s}.ci button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:480px){.wrap{padding:12px 12px 110px}.av{width:84px;height:84px;border-radius:26px;font-size:36px}.hero{margin-top:-40px;gap:14px}.chat{left:12px;right:12px;width:auto}.clock{display:none}.top{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== polish ===== */
+.pg{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--ac),#00d4aa)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.av{position:relative}
+.av::before{content:'';position:absolute;inset:-4px;border-radius:36px;padding:3px;background:conic-gradient(from var(--a),var(--ac),transparent 35%,#00d4aa 70%,var(--ac));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+.av::after{content:'';position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--ac);border:4px solid var(--bg);box-shadow:0 0 16px var(--ac)}
+.cv img{animation:fade 1.4s var(--e) both}@keyframes fade{from{opacity:0;transform:scale(1.06)}}
+.brand em{background:linear-gradient(100deg,var(--ac) 30%,#c4ffd9 50%,var(--ac) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
+@keyframes shim{to{background-position:-250% 0}}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.st{display:flex;align-items:baseline;gap:7px;padding:7px 13px;border-radius:12px;font-size:12px;color:var(--dm)}
+.st b{font:800 17px var(--d);color:var(--tx);font-variant-numeric:tabular-nums}
+.item,.gh{animation:none;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .9s var(--e),transform .9s var(--e)}
+.item.in,.gh.in{opacity:1;transform:none}
+.item:not(.feat) .hit{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),var(--sf)}
+.go{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sf2);color:var(--dm);font-size:14px;opacity:0;transform:translateX(-10px);transition:.45s var(--e)}
+.hit:hover .go,.feat .go{opacity:1;transform:none}
+.hit:hover .go{background:var(--c);color:#06080a}
+.feat .hit::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-120%);animation:swp 5s 1.2s infinite}
+@keyframes swp{60%,100%{transform:translateX(120%)}}
+.gh b{display:flex;align-items:center;gap:10px}
+.gh b::before{content:'';width:4px;height:20px;border-radius:4px;background:linear-gradient(var(--ac),transparent)}
+.gh span{padding:3px 10px;border-radius:99px;background:var(--sf);border:1px solid var(--ln);font:600 11px var(--m)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ===== nền động ===== */
+.bgv{position:fixed;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s var(--e);pointer-events:none}
+.bgv.on{opacity:.6}[data-theme=light] .bgv.on{opacity:.28}
+.bg::after{content:'';position:absolute;inset:0;background:radial-gradient(110% 75% at 50% 15%,transparent 20%,var(--bg) 95%),linear-gradient(transparent 70%,var(--bg))}
+.fx{position:absolute;inset:0;width:100%;height:100%;opacity:.55;transition:opacity 1.5s}
+.hasv .fx{opacity:0}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pg" id="pg"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main class="wrap">
@@ -194,7 +228,7 @@ svg{width:17px;height:17px;flex:none}
   <div class="cv" id="cv"></div>
   <section class="hero">
     <div class="av" id="av">Z</div>
-    <div><span class="ver">✓ ZYNVEX</span><h1 class="brand">ZYN<em>VEX</em></h1><p class="sub">Dev · Cheat · Tool</p></div>
+    <div><span class="ver">✓ ZYNVEX</span><h1 class="brand">ZYN<em>VEX</em></h1><p class="sub">Dev · Cheat · Tool</p><div class="stats" id="stats"></div></div>
   </section>
 
   <div class="search g" style="border:0;background:none;box-shadow:none"><span data-i="search"></span><input id="q" class="g" type="search" autocomplete="off" aria-label="Search"><kbd>Ctrl K</kbd></div>
@@ -246,13 +280,42 @@ norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').repl
 esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 ext = u => !!u && u !== '#';
 
-/* Dán link ảnh hoặc base64 (data:image/...) của bạn vào đây. Để trống = dùng hình tạo bằng CSS */
+/* Ảnh: dán base64 (data:image/webp;base64,...) hoặc đường dẫn vào đây. Để trống: tự dùng banner.webp và avatar.webp cạnh index.html, không có thì dùng hình CSS */
 const BANNER = '', AVATAR = '';
 
 const P = { bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0', note:'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', share:'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13', moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z', search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', star:'M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z', shuf:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5', x:'M18 6 6 18M6 6l12 12', chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', send:'M22 2 11 13M22 2l-7 20-4-9-9-4z' };
 document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[e.dataset.i]}"/></svg>`));
-if (BANNER) $('cv').insertAdjacentHTML('afterbegin', `<img src="${esc(BANNER)}" alt="ZYNVEX banner" decoding="async">`);
-if (AVATAR) { $('av').style.backgroundImage = `url("${AVATAR}")`; $('av').style.color = 'transparent'; }
+const probe = (src, cb) => { const im = new Image(); im.onload = () => cb(src); im.src = src; };
+probe(BANNER || 'banner.webp', u => $('cv').insertAdjacentHTML('afterbegin', `<img src="${esc(u)}" alt="ZYNVEX banner" decoding="async">`));
+probe(AVATAR || 'avatar.webp', u => { $('av').style.backgroundImage = `url("${u}")`; $('av').style.color = 'transparent'; });
+
+/* Video nền: dán link .mp4/.webm vào VIDEO, hoặc để trống để dùng bg.mp4 cạnh index.html (không có thì chỉ dùng hiệu ứng hạt) */
+const VIDEO = '';
+(() => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  /* hiệu ứng hạt kết nối (canvas) */
+  const c = document.createElement('canvas'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  c.className = 'fx'; c.setAttribute('aria-hidden', 'true'); document.querySelector('.bg').appendChild(c);
+  let w = 0, h = 0, ps = [];
+  const size = () => { w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; ps = Array.from({ length:Math.min(70, Math.round(innerWidth * innerHeight / 22000)) }, () => ({ x:Math.random() * w, y:Math.random() * h, vx:(Math.random() - .5) * .3 * dpr, vy:(Math.random() - .5) * .3 * dpr })); };
+  size(); addEventListener('resize', size);
+  (function f(){
+    requestAnimationFrame(f);
+    if (document.hidden || document.body.classList.contains('hasv')) return;
+    x.clearRect(0, 0, w, h);
+    for (const p of ps){ p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h; x.fillStyle = 'rgba(46,210,100,.7)'; x.beginPath(); x.arc(p.x, p.y, 1.6 * dpr, 0, 6.2832); x.fill(); }
+    const L = 150 * dpr;
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++){ const d = Math.hypot(ps[i].x - ps[j].x, ps[i].y - ps[j].y); if (d < L){ x.strokeStyle = `rgba(46,210,100,${(1 - d / L) * .22})`; x.lineWidth = dpr; x.beginPath(); x.moveTo(ps[i].x, ps[i].y); x.lineTo(ps[j].x, ps[j].y); x.stroke(); } }
+  })();
+  /* video nền */
+  if (navigator.connection && navigator.connection.saveData) return;
+  const v = document.createElement('video');
+  v.className = 'bgv'; v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+  v.addEventListener('canplay', () => v.play().then(() => { v.classList.add('on'); document.body.classList.add('hasv'); }).catch(() => v.remove()), { once:true });
+  v.addEventListener('error', () => v.remove());
+  v.src = VIDEO || 'bg.mp4'; document.body.prepend(v);
+})();
+
 
 /* ===== DATA ===== */
 const CATS = { zynvex:'ZYNVEX Scripts', script:'Scripts', exec:'Executors', social:'Social' };
@@ -282,7 +345,7 @@ const SCRIPTS = {
 };
 const NOTIFS = [
   { id:'n0', ic:'⚡', ago:1, a:['open','rakoof'], vi:['Script mới: The Rakoof Zynvex','Đã thêm vào mục ZYNVEX Scripts. Mở và copy ngay.'], en:['New script: The Rakoof Zynvex','Added to ZYNVEX Scripts. Open it and copy.'] },
-  { id:'n2', ic:'🔺', ago:24, a:['link','delta'], vi:['Delta cập nhật lên v 2.749','Delta v2.749 fix inject trên Roblox mới nhất.'], en:['Delta updated to v 2.749','Delta v 2.749 fixes injection on the latest Roblox.'] },
+  { id:'n2b', ic:'🔺', ago:24, a:['link','delta'], vi:['Delta cập nhật lên v2.750','Delta v2.750 fix inject trên Roblox mới nhất.'], en:['Delta updated to v2.750','Delta v2.750 fixes injection on the latest Roblox.'] },
   { id:'n3', ic:'⚠️', ago:48, a:['link','discord'], vi:['Cảnh báo: script lạ trên Discord','Chỉ dùng script từ trang này.'], en:['Warning: suspicious scripts','Only use scripts from this site.'] }
 ];
 const T = {
@@ -314,10 +377,19 @@ const t = k => T[lang][k], desc = i => i[lang === 'en' && i.e ? 'e' : 'v'];
 let tt;
 function toast(m){ const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2300); }
 
+/* ===== REVEAL + STATS ===== */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { let k = 0; es.forEach(en => { if (en.isIntersecting){ en.target.style.transitionDelay = (k++ * 70) + 'ms'; en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold:.08, rootMargin:'0px 0px -6% 0px' }) : null;
+const reveal = () => document.querySelectorAll('#ls .item:not(.in),#ls .gh:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+function renderStats(){
+  const L = lang === 'vi' ? ['công cụ','executor','miễn phí'] : ['tools','executors','free'], V = [ITEMS.length, ITEMS.filter(i => i.cat === 'exec').length, '100%'];
+  $('stats').innerHTML = V.map((v, k) => `<span class="st g"><b data-n="${typeof v === 'number' ? v : ''}">${v}</b>${L[k]}</span>`).join('');
+  $('stats').querySelectorAll('[data-n]').forEach(b => { const n = +b.dataset.n; if (!n) return; const t0 = performance.now(); (function f(now){ const p = Math.min((now - t0) / 900, 1); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); });
+}
+
 /* ===== RENDER ===== */
 function itemHTML(i, n){
   const f = favs.includes(i.id);
-  const inner = `<span class="ico">${i.ico}</span><span class="bd"><span class="nm">${esc(i.name)}${i.tag ? '<em class="tag">NEW</em>' : ''}</span><span class="ds">${esc(desc(i))}</span></span>`;
+  const inner = `<span class="ico">${i.ico}</span><span class="bd"><span class="nm">${esc(i.name)}${i.tag ? '<em class="tag">NEW</em>' : ''}</span><span class="ds">${esc(desc(i))}</span></span><span class="go" aria-hidden="true">${i.copy ? '›' : '↗'}</span>`;
   const link = ext(i.url) && !i.copy;
   const hit = link ? `<a class="hit g" data-open="${i.id}" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<button class="hit g" type="button" data-open="${i.id}">${inner}</button>`;
   return `<div class="item${i.feat ? ' feat' : ''}" data-id="${i.id}" style="--c:${i.c};--i:${n}">${hit}<button class="fav${f ? ' on' : ''}" data-fav="${i.id}" aria-label="${t('fav')}" aria-pressed="${f}">${f ? '★' : '☆'}</button></div>`;
@@ -327,7 +399,8 @@ function renderChips(){
   $('chips').innerHTML = ['all', ...Object.keys(CATS)].map(k => `<button class="chip${k === cat && !favOnly ? ' on' : ''}" data-cat="${k}">${esc(k === 'all' ? t('all') : CATS[k])}<small>${cnt(k)}</small></button>`).join('');
   $('qFav').classList.toggle('on', favOnly);
 }
-function renderList(){
+function renderList(){ renderList0(); reveal(); }
+function renderList0(){
   const q = norm(query.trim());
   let rows = ITEMS.filter(i => (cat === 'all' || i.cat === cat) && (!q || norm(`${i.name} ${i.v} ${i.e || ''} ${CATS[i.cat]}`).includes(q)));
   if (favOnly) rows = rows.filter(i => favs.includes(i.id));
@@ -449,7 +522,7 @@ function applyLang(){
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
-  chat = []; renderChips(); renderList(); renderRecent(); renderChat(); renderNotifs();
+  chat = []; renderChips(); renderList(); renderRecent(); renderChat(); renderNotifs(); renderStats();
 }
 
 /* ===== EVENTS ===== */
@@ -472,7 +545,12 @@ $('bN').onclick = () => toggleNotif();
 $('nAll').onclick = () => { readN = NOTIFS.map(n => n.id); LS.set('ym3_read', readN); badge(); renderNotifs(); toast(t('ar')); };
 $('bM').onclick = toggleMusic;
 $('bS').onclick = () => openModal('sm');
-$('bT').onclick = () => { setTheme(theme === 'dark' ? 'light' : 'dark'); toast(t(theme)); };
+$('bT').onclick = e => {
+  const go = () => { setTheme(theme === 'dark' ? 'light' : 'dark'); toast(t(theme)); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return go();
+  const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(go).ready.then(() => document.documentElement.animate({ clipPath:[`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration:750, easing:'cubic-bezier(.22,1,.36,1)', pseudoElement:'::view-transition-new(root)' }));
+};
 $('gCp').onclick = copyScript;
 $('fab').onclick = () => toggleChat();
 $('cX').onclick = () => toggleChat(false);
@@ -510,6 +588,7 @@ const p2 = n => String(n).padStart(2, '0');
 const tick = () => { const d = new Date(); $('clock').textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; };
 setInterval(tick, 1000); tick();
 
+addEventListener('scroll', () => { const h = document.documentElement; $('pg').style.setProperty('--p', h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)); }, { passive:true });
 setTheme(theme); badge(); applyLang();
 })();
 </script>
