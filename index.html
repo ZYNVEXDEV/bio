@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#060a08">
 <meta name="color-scheme" content="dark light">
 <script>try{var __t=JSON.parse(localStorage.getItem('ym3_theme'));if(__t)document.documentElement.dataset.theme=__t}catch(e){}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e5383b'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EZ%3C/text%3E%3C/svg%3E">
 <meta name="description" content="ZYNVEX — Hub script Roblox, executor và tool miễn phí.">
-<title>🎄 ZYNVEX — Hub</title>
+<title>ZYNVEX — Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@ button,input,textarea{font:inherit;color:inherit;border:0;background:none}button
 ::selection{background:var(--ac);color:var(--on)}
 svg{width:17px;height:17px;flex:none}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,var(--g),transparent 65%);animation:fl 26s ease-in-out infinite alternate;will-change:transform}
+.bg i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,var(--g),transparent 65%);}
 .bg i:nth-child(1){--g:rgba(var(--acr),.2);left:-22vmax;top:-18vmax}
 .bg i:nth-child(2){--g:rgba(0,200,170,.12);right:-28vmax;top:25vh;animation-delay:-9s}
 .bg i:nth-child(3){--g:rgba(130,230,60,.09);left:8vw;bottom:-34vmax;animation-delay:-17s}
@@ -33,7 +33,7 @@ svg{width:17px;height:17px;flex:none}
 .g{background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 
 /* top bar */
-.top{position:sticky;top:12px;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;margin-bottom:18px;border-radius:18px;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.top{position:sticky;top:12px;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px;margin-bottom:18px;border-radius:18px}
 .clock{display:flex;align-items:center;gap:8px;padding:0 12px;font:600 12px var(--m);color:var(--dm);font-variant-numeric:tabular-nums}
 .clock::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 var(--ac);animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
@@ -130,7 +130,7 @@ svg{width:17px;height:17px;flex:none}
 .nc{display:flex;flex-direction:column;gap:3px;min-width:0}.nt{font-size:13px;font-weight:700}.nd{font-size:12px;color:var(--dm)}.ng{font:500 10.5px var(--m);color:var(--dm2)}
 
 /* modal */
-.md{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(2,5,4,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.md{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(2,5,4,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .md.open{opacity:1;visibility:visible}
 .sheet{width:100%;max-width:450px;max-height:88vh;overflow:auto;padding:26px;border-radius:26px;background:var(--p);border:1px solid var(--ln);box-shadow:var(--sh);transform:translateY(30px) scale(.95);transition:transform .6s var(--e)}
 .md.open .sheet{transform:none}
@@ -177,13 +177,12 @@ svg{width:17px;height:17px;flex:none}
 
 /* ===== polish ===== */
 .pg{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--ac),#00d4aa)}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
+@keyframes spinr{to{transform:rotate(360deg)}}
 .av{position:relative}
-.av::before{content:'';position:absolute;inset:-4px;border-radius:36px;padding:3px;background:conic-gradient(from var(--a),var(--ac),transparent 35%,#00d4aa 70%,var(--ac));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+.av::before{content:'';position:absolute;inset:-4px;border-radius:36px;padding:3px;background:conic-gradient(var(--ac),transparent 35%,#00d4aa 70%,var(--ac));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinr 8s linear infinite;will-change:transform}
 .av::after{content:'';position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--ac);border:4px solid var(--bg);box-shadow:0 0 16px var(--ac)}
 .cv img{animation:fade 1.4s var(--e) both}@keyframes fade{from{opacity:0;transform:scale(1.06)}}
-.brand em{background:linear-gradient(100deg,var(--ac) 30%,#c4ffd9 50%,var(--ac) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
+.brand em{background:linear-gradient(100deg,var(--ac) 30%,#c4ffd9 50%,var(--ac) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes shim{to{background-position:-250% 0}}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .st{display:flex;align-items:baseline;gap:7px;padding:7px 13px;border-radius:12px;font-size:12px;color:var(--dm)}
@@ -216,13 +215,13 @@ svg{width:17px;height:17px;flex:none}
 .lights{position:absolute;top:0;left:0;right:0;height:46px;z-index:49;pointer-events:none;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath d='M0 2Q60 30 120 2' fill='none' stroke='%23324238' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x}
 .lights i{position:absolute;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 45% 45%/40% 40% 60% 60%;background:var(--b);box-shadow:0 0 10px 2px var(--b);animation:tw 2.4s ease-in-out infinite}
 .lights i::before{content:'';position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1px;background:#2d3a33}
-@keyframes tw{50%{opacity:.4;box-shadow:0 0 4px 0 var(--b)}}
-.pg{height:5px;background:repeating-linear-gradient(-45deg,var(--ac) 0 8px,#fff 8px 16px) 0 0/22.63px 100%;animation:cane 1s linear infinite}
+@keyframes tw{50%{opacity:.4}}
+.pg{height:5px;background:repeating-linear-gradient(-45deg,var(--ac) 0 8px,#fff 8px 16px) 0 0/22.63px 100%}
 @keyframes cane{to{background-position:22.63px 0}}
 .cv{height:auto;aspect-ratio:2.1/1;background:radial-gradient(60% 130% at 15% 0,rgba(var(--acr),.45),transparent 60%),radial-gradient(50% 110% at 95% 100%,rgba(var(--grr),.4),transparent 60%),linear-gradient(135deg,#140a0a,#06090a)}
 .cv img{object-position:50% 36%}.cv::after{height:26%}
 .av{border-radius:50%;background:linear-gradient(135deg,var(--ac),#7a0f18) center/cover}
-.av::before{border-radius:50%;background:conic-gradient(from var(--a),#e5383b,#f5c76b,#2fbf71,#e5383b)}
+.av::before{border-radius:50%;background:conic-gradient(#e5383b,#f5c76b,#2fbf71,#e5383b)}
 .av::after{background:#2fbf71;box-shadow:0 0 16px #2fbf71}
 .hat{position:absolute;top:-34px;left:-16px;width:70px;height:58px;z-index:3;pointer-events:none;transform:rotate(-16deg);filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 58'%3E%3Cpath d='M8 46Q12 12 44 6Q38 22 56 42Z' fill='%23d62839'/%3E%3Crect x='3' y='40' width='60' height='13' rx='6.5' fill='%23fff'/%3E%3Ccircle cx='46' cy='8' r='7.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .brand em{background:linear-gradient(100deg,var(--ac) 25%,#ffd98a 50%,var(--ac) 75%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -263,6 +262,20 @@ body.loading .item,body.loading .gh{opacity:0!important;transform:translateY(24p
 .hit:active{transform:scale(.98)}
 .ib[aria-pressed=true] svg{animation:bob 1.2s ease-in-out infinite}
 .rp{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:currentColor;opacity:.14;pointer-events:none;transform:scale(0);animation:rp .7s var(--e) forwards}
+.top.g{background:color-mix(in srgb,var(--p) 90%,transparent)}
+.lights i{animation:none}.lights i:nth-child(3n+1){animation:tw 2.6s ease-in-out infinite}
+/* logo / icon */
+.ico{overflow:hidden;color:var(--c)}
+.ico svg{width:22px;height:22px}.feat .ico svg{width:28px;height:28px}
+.ico img{width:26px;height:26px;border-radius:7px;object-fit:contain}.feat .ico img{width:32px;height:32px}
+.ico img.av-i{width:100%;height:100%;border-radius:0;object-fit:cover}
+.fbk{font:800 18px var(--d);color:var(--c)}
+.ni{color:var(--ac)}.ni svg,.ni img{width:18px;height:18px}.ni img{border-radius:5px}
+.rc .ri{display:grid;place-items:center}.rc .ri svg,.rc .ri img{width:15px;height:15px;border-radius:4px;object-fit:cover}
+.empty i svg{color:var(--dm2)}
+.ver svg{width:13px;height:13px;fill:currentColor}
+.ch .av2{font:800 16px var(--d);color:var(--on);background-position:center}
+.shr img{border-radius:4px}
 </style>
 </head>
 <body class="loading">
@@ -293,7 +306,7 @@ body.loading .item,body.loading .gh{opacity:0!important;transform:translateY(24p
   <div class="cv" id="cv"></div>
   <section class="hero">
     <div class="av" id="av">Z<i class="hat"></i></div>
-    <div><span class="ver">🎄 Merry Christmas</span><h1 class="brand">ZYN<em>VEX</em></h1><p class="sub">Dev · Cheat · Tool</p><div class="stats" id="stats"></div></div>
+    <div><span class="ver"><span data-i="star"></span>Merry Christmas</span><h1 class="brand">ZYN<em>VEX</em></h1><p class="sub">Dev · Cheat · Tool</p><div class="stats" id="stats"></div></div>
   </section>
 
   <div class="search g" style="border:0;background:none;box-shadow:none"><span data-i="search"></span><input id="q" class="g" type="search" autocomplete="off" aria-label="Search"><kbd>Ctrl K</kbd></div>
@@ -320,17 +333,17 @@ body.loading .item,body.loading .gh{opacity:0!important;transform:translateY(24p
   <div class="sheet">
     <div class="sh"><div><p data-t="sh"></p><h2 id="sT" data-t="sht"></h2></div><button class="x" data-close="sm" data-i="x" aria-label="Close"></button></div>
     <div class="shr">
-      <button class="g" data-share="link">🔗 <span data-t="cl"></span></button>
-      <button class="g" data-share="native">📤 <span data-t="sn"></span></button>
-      <button class="g" data-share="qr">📱 <span data-t="qr"></span></button>
-      <button class="g" data-share="gh">🐙 GitHub</button>
+      <button class="g" data-share="link"><span data-i="link"></span><span data-t="cl"></span></button>
+      <button class="g" data-share="native"><span data-i="share"></span><span data-t="sn"></span></button>
+      <button class="g" data-share="qr"><span data-i="qr"></span><span data-t="qr"></span></button>
+      <button class="g" data-share="gh"><img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" width="17" height="17" alt="">GitHub</button>
     </div>
   </div>
 </div>
 
 <button class="fab" id="fab" aria-label="Chat" aria-expanded="false"><span class="c1" data-i="chat"></span><span class="c2" data-i="x"></span></button>
 <div class="chat" id="chat" role="dialog" aria-label="Chat">
-  <div class="ch"><div class="av2">🤖</div><div><b>ZYNVEX Assistant</b><span data-t="st"></span></div><button class="x" id="cX" data-i="x" aria-label="Close"></button></div>
+  <div class="ch"><div class="av2">Z</div><div><b>ZYNVEX Assistant</b><span data-t="st"></span></div><button class="x" id="cX" data-i="x" aria-label="Close"></button></div>
   <div class="cb" id="cb"></div><div class="acts" id="acts"></div>
   <div class="ci"><textarea id="ci" class="g" rows="1" data-ph="cph"></textarea><button id="cS" aria-label="Send" disabled data-i="send"></button></div>
 </div>
@@ -350,25 +363,25 @@ ext = u => !!u && u !== '#';
    Muốn nhúng thẳng: thay dòng dưới bằng dòng "const BANNER = 'data:image/webp;base64,...', AVATAR = 'data:image/webp;base64,...';" từ file cũ. */
 const BANNER = '', AVATAR = '';
 
-const P = { bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0', note:'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', share:'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13', moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z', search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', star:'M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z', shuf:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5', x:'M18 6 6 18M6 6l12 12', chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', send:'M22 2 11 13M22 2l-7 20-4-9-9-4z' };
+const P = { zap:'M13 2 3 14h9l-1 8 10-12h-9l1-8z', cloud:'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z', spark:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z', bag:'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0', gift:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z', alert:'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h1', bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0', note:'M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', share:'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13', moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z', search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3', star:'M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z', shuf:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5', x:'M18 6 6 18M6 6l12 12', chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', send:'M22 2 11 13M22 2l-7 20-4-9-9-4z' };
 document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[e.dataset.i]}"/></svg>`));
 const probe = (src, cb) => new Promise(res => { const im = new Image(); im.onload = () => { cb(src); res(); }; im.onerror = res; im.src = src; });
 const pBanner = probe(BANNER || 'banner.webp', u => $('cv').insertAdjacentHTML('afterbegin', `<img src="${esc(u)}" alt="ZYNVEX banner" decoding="async">`));
-const pAvatar = probe(AVATAR || 'avatar.webp', u => { $('av').style.backgroundImage = `url("${u}")`; $('av').style.color = 'transparent'; });
+const pAvatar = probe(AVATAR || 'avatar.webp', u => { $('av').style.backgroundImage = `url("${u}")`; $('av').style.color = 'transparent'; const a2 = document.querySelector('.av2'); a2.style.backgroundImage = `url("${u}")`; a2.style.backgroundSize = 'cover'; a2.style.color = 'transparent'; document.querySelector('link[rel=icon]').href = u; });
 
 /* Video nền: dán link .mp4/.webm vào VIDEO, hoặc để trống để dùng bg.mp4 cạnh index.html (không có thì chỉ dùng hiệu ứng hạt) */
 const VIDEO = '';
 (() => {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   /* tuyết rơi (canvas) */
-  const c = document.createElement('canvas'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  const c = document.createElement('canvas'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.25);
   c.className = 'fx'; c.setAttribute('aria-hidden', 'true'); document.querySelector('.bg').appendChild(c);
-  let w = 0, h = 0, fl = [], tm = 0;
-  const size = () => { w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; fl = Array.from({ length:Math.min(110, Math.round(innerWidth * innerHeight / 9000)) }, () => ({ x:Math.random() * w, y:Math.random() * h, z:Math.random(), ph:Math.random() * 6.28 })); };
+  let w = 0, h = 0, fl = [], tm = 0, last = 0;
+  const size = () => { w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr; fl = Array.from({ length:Math.min(60, Math.round(innerWidth * innerHeight / 16000)) }, () => ({ x:Math.random() * w, y:Math.random() * h, z:Math.random(), ph:Math.random() * 6.28 })); };
   size(); addEventListener('resize', size);
-  (function f(){
+  (function f(ts = 0){
     requestAnimationFrame(f);
-    if (document.hidden) return;
+    if (document.hidden || ts - last < 24) return; last = ts;
     tm += .01; x.clearRect(0, 0, w, h);
     x.fillStyle = document.documentElement.dataset.theme === 'light' ? 'rgb(110,140,185)' : 'rgb(255,255,255)';
     for (const p of fl){
@@ -379,7 +392,7 @@ const VIDEO = '';
     x.globalAlpha = 1;
   })();
   /* video nền */
-  if (navigator.connection && navigator.connection.saveData) return;
+  if ((navigator.connection && navigator.connection.saveData) || innerWidth < 900) return;
   const v = document.createElement('video');
   v.className = 'bgv'; v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true; v.setAttribute('muted', ''); v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
   v.addEventListener('canplay', () => v.play().then(() => { v.classList.add('on'); document.body.classList.add('hasv'); }).catch(() => v.remove()), { once:true });
@@ -403,36 +416,39 @@ const VIDEO = '';
 })();
 
 /* ===== DATA ===== */
-const CATS = { zynvex:'🎁 ZYNVEX Scripts', script:'Scripts', exec:'Executors', social:'Social' };
+const CATS = { zynvex:'ZYNVEX Scripts', script:'Scripts', exec:'Executors', social:'Social' };
 const ITEMS = [
-  { id:'rakoof', cat:'zynvex', ico:'⚡', c:'#2ee664', name:'The Rakoof Zynvex', v:'Script do ZYNVEX tạo · Copy & chạy', e:'Made by ZYNVEX · Copy & run', copy:1, feat:1, tag:1 },
-  { id:'fixlag', cat:'script', ico:'🚀', c:'#ffc800', name:'Fix Lag', v:'Xem hướng dẫn & copy script giảm lag', e:'View guide & copy the anti-lag script', copy:1, feat:1 },
-  { id:'getkey', cat:'script', ico:'🔑', c:'#00ff96', name:'Get Key', v:'Lấy key sử dụng', e:'Get your access key', url:'#' },
-  { id:'bypass', cat:'script', ico:'🧠', c:'#ff00ff', name:'Bypass AI', v:'Prompt vượt bộ lọc AI', e:'AI bypass prompt', url:'#' },
-  { id:'cloud', cat:'script', ico:'☁️', c:'#00ced1', name:'Acc Cloud Phone', v:'Tài khoản Cloud Phone', e:'Cloud Phone account', url:'#' },
-  { id:'duo', cat:'script', ico:'🦉', c:'#58cc02', name:'Duolingo', v:'Công cụ Duolingo', e:'Duolingo tool', url:'https://greasyfork.org/vi/users/1430241-they-banning-me' },
-  { id:'window', cat:'script', ico:'🪟', c:'#00b3ff', name:'Window', v:'Công cụ Windows', e:'Windows tool', url:'https://link4m.net/ubzhWR' },
-  { id:'delta', cat:'exec', ico:'🔺', c:'#00ff96', name:'Delta', v:'Mobile · Free · Keyless', url:'https://deltaexploits.gg/' },
-  { id:'solara', cat:'exec', ico:'☀️', c:'#ffa500', name:'Solara', v:'PC · Free · Keyless', url:'https://wearedevs.net/e/Solara' },
-  { id:'arceus', cat:'exec', ico:'🔮', c:'#b24bff', name:'Arceus X', v:'Mobile · Free · Keyless', url:'https://spdmteam.com/index' },
-  { id:'codex', cat:'exec', ico:'📜', c:'#00b3ff', name:'Codex', v:'Mobile & PC · Free · Keyless', url:'https://www.codex.lol/' },
-  { id:'real', cat:'exec', ico:'🎯', c:'#00ffc8', name:'Real', v:'PC · Free · Keyless', url:'https://projectreal.gg/' },
-  { id:'argon', cat:'exec', ico:'🛡️', c:'#cccccc', name:'Argon', v:'PC · Free · Keyless', url:'https://argonexecutor.org/' },
-  { id:'ipa', cat:'exec', ico:'🍏', c:'#a2a2a2', name:'File IPA', v:'File cài đặt cho iOS', e:'iOS install file', url:'#' },
-  { id:'tiktok', cat:'social', ico:'🎵', c:'#ff0050', name:'TikTok', v:'@zynvex_dev', url:'https://www.tiktok.com/@zynvex_dev' },
-  { id:'discord', cat:'social', ico:'💬', c:'#5865f2', name:'Discord', v:'Tham gia cộng đồng', e:'Join the community', url:'https://discord.gg/DTFe8VSDH' },
-  { id:'github', cat:'social', ico:'🐙', c:'#8b8b9a', name:'GitHub', v:'ZYNVEX', url:'https://github.com/ZYNVEXDEV' },
-  { id:'guns', cat:'social', ico:'🔫', c:'#ff6432', name:'Guns.lol', v:'Trang cá nhân', e:'Bio page', url:'https://guns.lol/zynvex_dev' }
+  { id:'rakoof', cat:'zynvex', av:1, c:'#2ee664', name:'The Rakoof Zynvex', v:'Script do ZYNVEX tạo · Copy & chạy', e:'Made by ZYNVEX · Copy & run', copy:1, feat:1, tag:1 },
+  { id:'fixlag', cat:'script', ic:'zap', c:'#ffc800', name:'Fix Lag', v:'Xem hướng dẫn & copy script giảm lag', e:'View guide & copy the anti-lag script', copy:1, feat:1 },
+  { id:'muse', cat:'script', ic:'bag', c:'#a78bfa', name:'Mua tài khoản Muse AI', v:'Mua tài khoản Muse AI', e:'Buy a Muse AI account', url:'#' },
+  { id:'bypass', cat:'script', ic:'spark', c:'#ff00ff', name:'Bypass AI', v:'Prompt vượt bộ lọc AI', e:'AI bypass prompt', url:'#' },
+  { id:'cloud', cat:'script', ic:'cloud', c:'#00ced1', name:'Acc Cloud Phone', v:'Tài khoản Cloud Phone', e:'Cloud Phone account', url:'#' },
+  { id:'duo', cat:'script', dom:'duolingo.com', c:'#58cc02', name:'Duolingo', v:'Công cụ Duolingo', e:'Duolingo tool', url:'https://greasyfork.org/vi/users/1430241-they-banning-me' },
+  { id:'window', cat:'script', dom:'microsoft.com', c:'#00b3ff', name:'Window', v:'Công cụ Windows', e:'Windows tool', url:'https://link4m.net/ubzhWR' },
+  { id:'delta', cat:'exec', dom:'deltaexploits.gg', c:'#00ff96', name:'Delta', v:'Mobile · Free · Keyless', url:'https://deltaexploits.gg/' },
+  { id:'solara', cat:'exec', dom:'wearedevs.net', c:'#ffa500', name:'Solara', v:'PC · Free · Keyless', url:'https://wearedevs.net/e/Solara' },
+  { id:'arceus', cat:'exec', dom:'spdmteam.com', c:'#b24bff', name:'Arceus X', v:'Mobile · Free · Keyless', url:'https://spdmteam.com/index' },
+  { id:'codex', cat:'exec', dom:'codex.lol', c:'#00b3ff', name:'Codex', v:'Mobile & PC · Free · Keyless', url:'https://www.codex.lol/' },
+  { id:'real', cat:'exec', dom:'projectreal.gg', c:'#00ffc8', name:'Real', v:'PC · Free · Keyless', url:'https://projectreal.gg/' },
+  { id:'argon', cat:'exec', dom:'argonexecutor.org', c:'#cccccc', name:'Argon', v:'PC · Free · Keyless', url:'https://argonexecutor.org/' },
+  { id:'tiktok', cat:'social', dom:'tiktok.com', c:'#ff0050', name:'TikTok', v:'@zynvex_dev', url:'https://www.tiktok.com/@zynvex_dev' },
+  { id:'discord', cat:'social', dom:'discord.com', c:'#5865f2', name:'Discord', v:'Tham gia cộng đồng', e:'Join the community', url:'https://discord.gg/DTFe8VSDH' },
+  { id:'github', cat:'social', dom:'github.com', c:'#8b8b9a', name:'GitHub', v:'ZYNVEX', url:'https://github.com/ZYNVEXDEV' },
+  { id:'guns', cat:'social', dom:'guns.lol', c:'#ff6432', name:'Guns.lol', v:'Trang cá nhân', e:'Bio page', url:'https://guns.lol/zynvex_dev' }
 ];
+const svgi = (k, z) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${z ? ` style="width:${z}px;height:${z}px"` : ''}><path d="${P[k]}"/></svg>`;
+const favUrl = d => `https://www.google.com/s2/favicons?domain=${d}&sz=128`;
+const icon = i => i.av ? `<img class="av-i" src="${esc(AVATAR || 'avatar.webp')}" alt="" decoding="async" data-fb="Z">` : i.dom ? `<img src="${favUrl(i.dom)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="${esc((i.name || '?')[0])}">` : svgi(i.ic || 'spark');
+document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.fb){ const sp = document.createElement('span'); sp.className = 'fbk'; sp.textContent = im.dataset.fb; im.replaceWith(sp); } }, true);
 const SCRIPTS = {
   fixlag:'loadstring(game:HttpGet("https://protect.blackair.dev/api/v1/load/dbf15e9d-ba98-4135-921b-64139c89e0c1"))()',
   rakoof:'loadstring(game:HttpGet("https://protect.blackair.dev/api/v1/load/972b5900-7a63-45aa-b5bb-74f055542d4a?v=2"))()'
 };
 const NOTIFS = [
-  { id:'xm', ic:'🎅', ago:1, a:['filter','zynvex'], vi:['Giáng sinh vui vẻ! 🎄','Chúc bạn một mùa lễ ấm áp. Xem script mới của ZYNVEX.'], en:['Merry Christmas! 🎄','Wishing you a warm holiday season. Check out the new ZYNVEX scripts.'] },
-  { id:'n0', ic:'⚡', ago:1, a:['open','rakoof'], vi:['Script mới: The Rakoof Zynvex','Đã thêm vào mục ZYNVEX Scripts. Mở và copy ngay.'], en:['New script: The Rakoof Zynvex','Added to ZYNVEX Scripts. Open it and copy.'] },
-  { id:'n2b', ic:'🔺', ago:24, a:['link','delta'], vi:['Delta cập nhật lên v2.750','Delta v2.750 fix inject trên Roblox mới nhất.'], en:['Delta updated to v2.750','Delta v2.750 fixes injection on the latest Roblox.'] },
-  { id:'n3', ic:'⚠️', ago:48, a:['link','discord'], vi:['Cảnh báo: script lạ trên Discord','Chỉ dùng script từ trang này.'], en:['Warning: suspicious scripts','Only use scripts from this site.'] }
+  { id:'xm', ic:'gift', ago:1, a:['filter','zynvex'], vi:['Giáng sinh vui vẻ!','Chúc bạn một mùa lễ ấm áp. Xem script mới của ZYNVEX.'], en:['Merry Christmas!','Wishing you a warm holiday season. Check out the new ZYNVEX scripts.'] },
+  { id:'n0', ic:'zap', ago:1, a:['open','rakoof'], vi:['Script mới: The Rakoof Zynvex','Đã thêm vào mục ZYNVEX Scripts. Mở và copy ngay.'], en:['New script: The Rakoof Zynvex','Added to ZYNVEX Scripts. Open it and copy.'] },
+  { id:'n2b', dom:'deltaexploits.gg', ago:24, a:['link','delta'], vi:['Delta cập nhật lên v2.750','Delta v2.750 fix inject trên Roblox mới nhất.'], en:['Delta updated to v2.750','Delta v2.750 fixes injection on the latest Roblox.'] },
+  { id:'n3', ic:'alert', ago:48, a:['link','discord'], vi:['Cảnh báo: script lạ trên Discord','Chỉ dùng script từ trang này.'], en:['Warning: suspicious scripts','Only use scripts from this site.'] }
 ];
 const T = {
   vi:{ all:'Tất cả', ph:'Tìm script, executor, social…', none:'Không có kết quả', noneS:'Thử từ khoá khác hoặc xoá bộ lọc.', ok:'Đã copy script!', fail:'Copy thất bại, thử lại.', nolink:'Link chưa cập nhật.', dark:'Chế độ tối', light:'Chế độ sáng', m1:'Đã bật nhạc', m0:'Đã tắt nhạc', items:'mục', fav:'Yêu thích', rnd:'Ngẫu nhiên', rec:'Gần đây', clr:'Xoá', fa:'Đã thêm yêu thích', fd:'Đã bỏ yêu thích', fe:'Chưa có mục yêu thích', fes:'Nhấn ngôi sao trên mục để lưu.', pick:'Đã chọn ngẫu nhiên!', lk:'Đã copy link trang', sh:'Chia sẻ', sht:'Chia sẻ trang này', cl:'Copy link', sn:'Chia sẻ…', qr:'Mã QR', st:'Trả lời tự động · 24/7', cph:'Nhập câu hỏi…', nt:'Thông báo', ma:'Đọc tất cả', ar:'Đã đọc tất cả', guide:'Hướng dẫn', h:'giờ trước', d:'ngày trước', copy:'Copy script', done:'Đã copy — dán vào executor', l0:'Đang tải…', l1:'Sắp xong…', l2:'Sẵn sàng!' },
@@ -443,11 +459,11 @@ const GUIDE = {
   en:{ note:'For personal use only. Results depend on device and game.', steps:['Open your <b>executor</b> (Delta, Codex, Solara…) and join the game.','Tap <b>Copy script</b> below.','Open the Script tab and <b>paste</b> it in.','Tap <b>Execute</b> and wait a few seconds.'] }
 };
 const KB = [
-  { k:['rakoof','script zynvex','zynvex script'], vi:'<b>⚡ The Rakoof Zynvex</b> là script do ZYNVEX tạo. Mở mục đó, bấm <b>Copy script</b> rồi dán vào executor.', en:'<b>⚡ The Rakoof Zynvex</b> is made by ZYNVEX. Open it, tap <b>Copy script</b> and paste into your executor.', b:['The Rakoof','open:rakoof'] },
-  { k:['fix lag','lag','giam lag','fixlag','toi uu'], vi:'Mở <b>🚀 Fix Lag</b>, bấm <b>Copy script</b>, dán vào executor rồi Execute.', en:'Open <b>🚀 Fix Lag</b>, tap <b>Copy script</b>, paste into your executor and Execute.', b:['Fix Lag','open:fixlag'] },
+  { k:['rakoof','script zynvex','zynvex script'], vi:'<b>The Rakoof Zynvex</b> là script do ZYNVEX tạo. Mở mục đó, bấm <b>Copy script</b> rồi dán vào executor.', en:'<b>The Rakoof Zynvex</b> is made by ZYNVEX. Open it, tap <b>Copy script</b> and paste into your executor.', b:['The Rakoof','open:rakoof'] },
+  { k:['fix lag','lag','giam lag','fixlag','toi uu'], vi:'Mở <b>Fix Lag</b>, bấm <b>Copy script</b>, dán vào executor rồi Execute.', en:'Open <b>Fix Lag</b>, tap <b>Copy script</b>, paste into your executor and Execute.', b:['Fix Lag','open:fixlag'] },
   { k:['executor','delta','solara','codex','arceus','argon','real'], vi:'Có 6 executor miễn phí: <b>Delta</b>, <b>Solara</b>, <b>Arceus X</b>, <b>Codex</b>, <b>Real</b>, <b>Argon</b>.', en:'6 free executors: <b>Delta</b>, <b>Solara</b>, <b>Arceus X</b>, <b>Codex</b>, <b>Real</b>, <b>Argon</b>.', b:['Executors','filter:exec'] },
   { k:['loi','khong chay','error','discord','ho tro','support'], vi:'Kiểm tra executor đã inject và đã copy đủ script chưa. Vẫn lỗi thì vào <b>Discord</b>.', en:'Check the executor is injected and the full script was copied. Still failing? Join <b>Discord</b>.', b:['Discord','link:discord'] },
-  { k:['thong bao','notification','chuong'], vi:'Bấm <b>🔔</b> trên thanh trên cùng để xem thông báo.', en:'Tap <b>🔔</b> on the top bar for notifications.', b:['🔔','notif'] },
+  { k:['thong bao','notification','chuong'], vi:'Bấm <b>biểu tượng chuông</b> trên thanh trên cùng để xem thông báo.', en:'Tap the <b>bell icon</b> on the top bar for notifications.', b:['Thông báo','notif'] },
   { k:['xin chao','hello','hi','chao','hey'], vi:'Chào bạn 👋 Mình là <b>ZYNVEX Assistant</b>. Bạn cần hỗ trợ gì?', en:'Hey 👋 I\'m <b>ZYNVEX Assistant</b>. How can I help?' }
 ];
 const FB = { vi:'Mình chưa hiểu 😅 Thử hỏi về: <b>rakoof</b>, <b>fix lag</b>, <b>executor</b> hoặc <b>discord</b>.', en:'I didn\'t get that 😅 Try: <b>rakoof</b>, <b>fix lag</b>, <b>executor</b> or <b>discord</b>.' };
@@ -477,7 +493,7 @@ function renderStats(){
 /* ===== RENDER ===== */
 function itemHTML(i, n){
   const f = favs.includes(i.id);
-  const inner = `<span class="ico">${i.ico}</span><span class="bd"><span class="nm">${esc(i.name)}${i.tag ? '<em class="tag">NEW</em>' : ''}</span><span class="ds">${esc(desc(i))}</span></span><span class="go" aria-hidden="true">${i.copy ? '›' : '↗'}</span>`;
+  const inner = `<span class="ico">${icon(i)}</span><span class="bd"><span class="nm">${esc(i.name)}${i.tag ? '<em class="tag">NEW</em>' : ''}</span><span class="ds">${esc(desc(i))}</span></span><span class="go" aria-hidden="true">${i.copy ? '›' : '↗'}</span>`;
   const link = ext(i.url) && !i.copy;
   const hit = link ? `<a class="hit g" data-open="${i.id}" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<button class="hit g" type="button" data-open="${i.id}">${inner}</button>`;
   return `<div class="item${i.feat ? ' feat' : ''}" data-id="${i.id}" style="--c:${i.c};--i:${n}">${hit}<button class="fav${f ? ' on' : ''}" data-fav="${i.id}" aria-label="${t('fav')}" aria-pressed="${f}">${f ? '★' : '☆'}</button></div>`;
@@ -492,7 +508,7 @@ function renderList0(){
   const q = norm(query.trim());
   let rows = ITEMS.filter(i => (cat === 'all' || i.cat === cat) && (!q || norm(`${i.name} ${i.v} ${i.e || ''} ${CATS[i.cat]}`).includes(q)));
   if (favOnly) rows = rows.filter(i => favs.includes(i.id));
-  if (!rows.length){ const nf = favOnly && !favs.length; $('ls').innerHTML = `<div class="empty"><i>${nf ? '⭐' : '🔍'}</i><b>${t(nf ? 'fe' : 'none')}</b>${t(nf ? 'fes' : 'noneS')}</div>`; return; }
+  if (!rows.length){ const nf = favOnly && !favs.length; $('ls').innerHTML = `<div class="empty"><i>${svgi(nf ? 'star' : 'search', 34)}</i><b>${t(nf ? 'fe' : 'none')}</b>${t(nf ? 'fes' : 'noneS')}</div>`; return; }
   let n = 0;
   if (cat === 'all' && !q && !favOnly){
     $('ls').innerHTML = Object.keys(CATS).map(k => { const r = rows.filter(i => i.cat === k); return r.length ? `<div class="gh"><b>${CATS[k]}</b><span>${r.length}</span></div><div class="grid">${r.map(i => itemHTML(i, n++)).join('')}</div>` : ''; }).join('');
@@ -503,7 +519,7 @@ function renderList0(){
 function renderRecent(){
   const r = recent.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
   $('recent').classList.toggle('hide', !r.length);
-  $('rl').innerHTML = r.map(i => `<button class="rc g" data-recent="${i.id}"><span>${i.ico}</span>${esc(i.name)}</button>`).join('');
+  $('rl').innerHTML = r.map(i => `<button class="rc g" data-recent="${i.id}"><span class="ri">${icon(i)}</span>${esc(i.name)}</button>`).join('');
 }
 
 /* ===== ACTIONS ===== */
@@ -525,7 +541,7 @@ const unread = () => NOTIFS.filter(n => !readN.includes(n.id)).length;
 function badge(){ const c = unread(), b = $('badge'); b.textContent = c; b.classList.toggle('on', c > 0); }
 function renderNotifs(){
   const ago = h => h < 24 ? `${h} ${t('h')}` : `${Math.round(h / 24)} ${t('d')}`;
-  $('nb').innerHTML = NOTIFS.map(n => `<button class="n${readN.includes(n.id) ? '' : ' un'}" data-n="${n.id}"><span class="ni">${n.ic}</span><span class="nc"><span class="nt">${esc(n[lang][0])}</span><span class="nd">${esc(n[lang][1])}</span><span class="ng">${ago(n.ago)}</span></span></button>`).join('');
+  $('nb').innerHTML = NOTIFS.map(n => `<button class="n${readN.includes(n.id) ? '' : ' un'}" data-n="${n.id}"><span class="ni">${icon(n)}</span><span class="nc"><span class="nt">${esc(n[lang][0])}</span><span class="nd">${esc(n[lang][1])}</span><span class="ng">${ago(n.ago)}</span></span></button>`).join('');
 }
 function toggleNotif(f){ const np = $('np'), o = typeof f === 'boolean' ? f : !np.classList.contains('open'); if (o) renderNotifs(); np.classList.toggle('open', o); $('bN').setAttribute('aria-expanded', o); }
 function run(type, arg){
