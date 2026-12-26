@@ -91,7 +91,6 @@ svg{width:17px;height:17px;flex:none}
 .av::before{content:'';position:absolute;inset:-4px;border-radius:50%;padding:3px;background:conic-gradient(var(--ac2),var(--ac),#f2a93b,var(--ac2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinr 8s linear infinite;will-change:transform}
 .av::after{content:'';position:absolute;right:2px;bottom:2px;width:20px;height:20px;border-radius:50%;background:#3ddc84;border:3.5px solid var(--bg);box-shadow:0 0 14px #3ddc84}
 @keyframes spinr{to{transform:rotate(360deg)}}
-.hat{position:absolute;top:-34px;left:-14px;width:70px;height:58px;z-index:3;pointer-events:none;transform:rotate(-16deg);filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 58'%3E%3Cpath d='M8 46Q12 12 44 6Q38 22 56 42Z' fill='%23d62839'/%3E%3Crect x='3' y='40' width='60' height='13' rx='6.5' fill='%23fff'/%3E%3Ccircle cx='46' cy='8' r='7.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .hero>div:last-child>*{animation:rise 1s var(--e) both}
 .hero>div:last-child>:nth-child(2){animation-delay:.08s}
 .hero>div:last-child>:nth-child(3){animation-delay:.16s}
@@ -506,7 +505,7 @@ ext = u => !!u && u !== '#';
 
 const BANNER = '', AVATAR = '', VIDEO = '';
 /* Để dùng video .mp4 riêng làm nền, dán link vào VIDEO ở trên hoặc đặt file bg.mp4 cạnh index.html.
-   Khi chưa có bg.mp4, trang sẽ tự chạy nền phong cảnh cực quang + núi rừng + tuyết rơi chuyển động. */
+   Khi chưa có bg.mp4, trang sẽ tự chạy nền phong cảnh cực quang + núi rừng + hoa mai/sáng vàng chuyển động. */
 const MUSIC = 'https://soundcloud.com/thao-nguyennhat/shinny-disco-ball-ver-2-long';
 /* DÁN LINK DISCORD WEBHOOK CỦA BẠN VÀO ĐÂY ĐỂ NHẬN ĐƠN MUSE AI */
 const DISCORD_WEBHOOK = '';
@@ -718,7 +717,7 @@ const SCRIPTS = {
   rakoof:'loadstring(game:HttpGet("https://protect.blackair.dev/api/v1/load/972b5900-7a63-45aa-b5bb-74f055542d4a?v=2"))()'
 };
 const NOTIFS = [
-  { id:'xm', ic:'gift', ago:1, a:['filter','zynvex'], vi:['Giáng sinh vui vẻ!','Chúc bạn một mùa lễ ấm áp. Xem script mới của ZYNVEX.'], en:['Merry Christmas!','Wishing you a warm holiday season. Check out the new ZYNVEX scripts.'] },
+  { id:'tet', ic:'gift', ago:1, a:['filter','zynvex'], vi:['Chúc mừng năm mới!','Chúc bạn một năm mới an khang thịnh vượng. Xem script mới của ZYNVEX.'], en:['Happy New Year!','Wishing you a prosperous New Year. Check out the new ZYNVEX scripts.'] },
   { id:'n0', ic:'zap', ago:1, a:['open','rakoof'], vi:['Script mới: The Rakoof Zynvex','Đã thêm vào mục ZYNVEX Scripts. Mở và copy ngay.'], en:['New script: The Rakoof Zynvex','Added to ZYNVEX Scripts. Open it and copy.'] },
   { id:'n2b', dom:'deltaexploits.gg', ago:24, a:['link','delta'], vi:['Delta cập nhật lên v2.750','Delta v2.750 fix inject trên Roblox mới nhất.'], en:['Delta updated to v2.750','Delta v2.750 fixes injection on the latest Roblox.'] },
   { id:'n3', ic:'alert', ago:48, a:['link','discord'], vi:['Cảnh báo: script lạ trên Discord','Chỉ dùng script từ trang này.'], en:['Warning: suspicious scripts','Only use scripts from this site.'] }
